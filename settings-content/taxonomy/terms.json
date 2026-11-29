@@ -1,0 +1,19 @@
+{
+  "terms": [
+    {
+      "vocabulary": "tags",
+      "name": "Theme Setup Demo",
+      "description": "Sample articles demonstrating Theme Setup for Backdrop CMS.",
+      "weight": 0,
+      "path": "demo/theme-setup-tag"
+    },
+    {
+      "vocabulary": "tags",
+      "name": "Theme Development",
+      "description": "A child term demonstrating taxonomy hierarchy.",
+      "parent": "Theme Setup Demo",
+      "weight": 0,
+      "path": "demo/theme-development-tag"
+    }
+  ]
+}

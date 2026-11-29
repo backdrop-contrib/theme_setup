@@ -1,0 +1,6 @@
+type = theme
+name = Theme Setup Demo
+description = Demonstration theme for JSON-driven Backdrop setup. Not intended for production use.
+backdrop = 1.x
+
+settings[theme_setup_enabled] = 1

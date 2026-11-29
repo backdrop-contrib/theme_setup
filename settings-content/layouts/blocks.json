@@ -1,0 +1,19 @@
+{
+  "layouts": [
+    {
+      "name": "home",
+      "blocks": [
+        {
+          "action": "remove",
+          "plugin": "layout:hero"
+        },
+        {
+          "action": "add",
+          "plugin": "system:main-menu",
+          "region": "header",
+          "position": 0
+        }
+      ]
+    }
+  ]
+}

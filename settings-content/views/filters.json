@@ -1,0 +1,11 @@
+{
+  "filters": [
+    {
+      "view": "theme_setup_demo",
+      "display": "default",
+      "filter": "tid",
+      "vocabulary": "tags",
+      "term": "Theme Setup Demo"
+    }
+  ]
+}

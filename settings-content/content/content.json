@@ -1,0 +1,94 @@
+{
+  "content": [
+    {
+      "type": "page",
+      "title": "Theme Setup Demo",
+      "path": "demo/theme-setup",
+      "status": 1,
+      "promote": 0,
+      "body": {
+        "value": "<p>Welcome to Theme Setup Demo, a practical example of preparing a Backdrop CMS theme with JSON configuration and sample content.</p><p>Explore the sample pages, articles, taxonomy terms, menu links and layout settings to see how Theme Setup works alongside Backdrop CMI.</p>",
+        "format": "filtered_html"
+      }
+    },
+    {
+      "type": "page",
+      "title": "Theme Setup Documentation",
+      "path": "demo/theme-setup-docs",
+      "status": 1,
+      "body": {
+        "value": "<p>Theme Setup imports sample content and applies selected site settings from the theme’s settings-content directory.</p><p>Choose the operations you need in the theme settings form. Existing content is preserved when the same sample content is imported again.</p>",
+        "format": "filtered_html"
+      }
+    },
+    {
+      "type": "post",
+      "title": "Introduction to Backdrop CMS",
+      "body": {
+        "value": "<p>Backdrop CMS combines flexible content types, fields, Views and layouts. Theme Setup helps theme designers demonstrate these features with ready-to-use sample content.</p>",
+        "format": "filtered_html"
+      },
+      "status": 1,
+      "path": "articles/introduction-to-backdrop",
+      "fields": {
+        "field_image": "theme-setup-demo.png",
+        "field_tags": [
+          {
+            "vocabulary": "tags",
+            "name": "Theme Setup Demo"
+          }
+        ]
+      },
+      "promote": 1
+    },
+    {
+      "type": "post",
+      "title": "Building Websites with Tailwind CSS",
+      "body": {
+        "value": "<p>Tailwind CSS is one option for building responsive interfaces. Theme Setup is independent of CSS frameworks and can be used with any compatible Backdrop theme.</p>",
+        "format": "filtered_html"
+      },
+      "status": 1,
+      "path": "articles/tailwind-css",
+      "fields": {
+        "field_image": "theme-setup-demo.png",
+        "field_tags": [
+          {
+            "vocabulary": "tags",
+            "name": "Theme Setup Demo"
+          }
+        ]
+      },
+      "promote": 1
+    },
+    {
+      "type": "page",
+      "title": "Theme Setup Without Path",
+      "status": 1,
+      "promote": 0,
+      "body": {
+        "value": "<p>This page has no custom URL alias. Backdrop provides its normal content URL, demonstrating that sample content does not require a custom path.</p>",
+        "format": "filtered_html"
+      }
+    },
+    {
+      "type": "post",
+      "title": "Theme Setup Image Without Path",
+      "status": 1,
+      "promote": 0,
+      "body": {
+        "value": "<p>This article demonstrates importing a managed image without a custom URL alias. The same sample image is reused across multiple articles.</p>",
+        "format": "filtered_html"
+      },
+      "fields": {
+        "field_image": "theme-setup-demo.png",
+        "field_tags": [
+          {
+            "vocabulary": "tags",
+            "name": "Theme Setup Demo"
+          }
+        ]
+      }
+    }
+  ]
+}
