@@ -1,77 +1,160 @@
-# Backdrop Theme Setup — Example Theme
+# Theme Setup for Backdrop CMS
 
-A working example of **Backdrop Theme Setup**, a JSON-driven library for preparing sample content and site configuration from a Backdrop CMS theme. The library uses Backdrop APIs and Configuration Management (CMI) rather than requiring theme designers to write custom import routines.
+**A simpler way to prepare sample content and site configuration for Backdrop CMS themes.**
 
-The example has been tested locally on Backdrop CMS. Test on a fresh installation or with a database backup before using it on an existing site: imports can create content and change site configuration.
+Theme Setup is a lightweight, JSON-driven library that helps theme designers deliver ready-to-use themes with sample content, taxonomy terms, menu links, fields, Views filters, and layout configurations.
 
-## Installation
+The library uses native Backdrop APIs and Configuration Management (CMI), reducing the need to write custom PHP import routines.
 
-1. Copy the example theme into your Backdrop installation's `themes/` directory. Keep the theme's machine name and directory name consistent with its `.info`, `theme-settings.php`, and submit handler. For the current example, use `backdrop_theme_setup` and visit `admin/appearance/settings/backdrop_theme_setup`.
-2. Enable the theme under **Appearance** and open its settings page.
-3. Review the JSON examples under `settings-content/` and check that the required content types, vocabularies, menus, layouts, and any contributed modules are available.
-4. If the example declares module dependencies, use **Enable required modules** before importing fields. When field or content import requires disabled dependencies, the setup handler can enable available dependencies first.
-5. Select **Import field configurations** if the example includes field CMI configuration, then import taxonomy terms, sample content, and menu links as needed. Fields must exist before content that uses them is imported.
-6. Apply layout settings, configure layout blocks, or update Views filters only after checking the prerequisites described below.
+Theme Setup is independent of CSS frameworks and can be integrated into any Backdrop CMS theme.
 
-**Dependency safety:** If a required module is missing or its name is invalid, the related setup options are disabled and a warning is shown. Install missing modules through Backdrop's Project Installer, then return to the theme settings. Already enabled modules are not enabled again.
+## Why Theme Setup?
 
-## Sample content and images
+Theme Setup is designed to simplify the theme development experience and keep the learning curve short.
 
-The `settings-content/content/content.json` example includes:
+- Easy integration with just a few lines of PHP.
+- Ready-to-use setup options in the theme settings page.
+- Simple, readable JSON configuration files.
+- No need to write custom import routines for supported operations.
+- Flexible integration with existing theme settings.
+- Duplicate prevention when setup operations are repeated.
+- Designed with performance and shared hosting environments in mind.
+- No additional contributed modules required by the library itself.
 
-- **Theme Setup Demo** (`page`) — `demo/theme-setup`
-- **Theme Setup Documentation** (`page`) — `demo/theme-setup-docs`
-- **Introduction to Backdrop CMS** (`post`) — `articles/introduction-to-backdrop`
-- **Building Websites with Tailwind CSS** (`post`) — `articles/tailwind-css`
+Theme designers remain in control of which setup options are available to their users.
 
-The two example posts reference an image using the `field_image` field:
+## Quick Integration
 
-```json
-"fields": {
-  "field_image": "theme-setup-demo.png"
+Copy the library's `includes/` directory and the required `settings-content/` files into your theme.
+
+Add the following code to your theme's `theme-settings.php` file, replacing `MYTHEME` with your theme's machine name:
+
+```php
+<?php
+
+/**
+ * Implements hook_form_system_theme_settings_alter().
+ */
+function MYTHEME_form_system_theme_settings_alter(&$form, &$form_state) {
+
+  require_once __DIR__ . '/includes/theme-setup-form.inc';
+
+  theme_setup_form($form, $form_state);
 }
 ```
 
-Place `theme-setup-demo.png` in `settings-content/files/` and ensure the `post` content type has a compatible `field_image` field before importing. You may instead use separate image files, provided their filenames match the JSON values exactly.
+That's all you need to display the available Theme Setup options on your theme settings page.
 
-The sample image is imported as a managed file by the library when the field and source file are available. Existing content aliases may cause items to be skipped; use a clean test installation when verifying a full import.
+### Select specific setup options
 
-**Known limitation:** The sample posts intentionally omit `field_tags`. Importing a taxonomy term reference such as `"field_tags": "Articles"` may fail if the referenced term does not already exist. An autocomplete widget in the content editing form does not itself guarantee automatic term creation during a programmatic import. For now, omit this field from the sample JSON or create/import the term first. Improved handling is planned for a future update.
+You do not need to display every available operation. Select only the options required by your theme:
 
-## Configuration files
+```php
+theme_setup_form($form, $form_state, array(
+  'import_terms',
+  'import_content',
+  'import_menu_links',
+));
+```
 
-| File or directory | Purpose | Notes |
-| --- | --- | --- |
-| `modules/modules.json` | Declare required modules | Missing modules must be installed before dependent imports |
-| `fields/` | Import field definitions and instances through CMI | Required modules must be enabled first |
-| `taxonomy/terms.json` | Import taxonomy terms | Required vocabularies must exist |
-| `content/content.json` | Import sample nodes and field values | Content types and fields must exist; image filenames must match |
-| `files/` | Source images and other sample files | Referenced by filename in sample content |
-| `menu/links.json` | Import menu links | Target menus and referenced links/content must exist |
-| `views/filters.json` | Update configured Views filters | Requires matching existing Views, displays, and filter identifiers |
-| `layouts/settings.json` | Apply layout settings | Verify layout names and templates first |
-| `layouts/blocks.json` | Configure layout blocks | Verify layout regions and block plugin identifiers first |
+### Group setup options
 
-All paths in the table are relative to `settings-content/`. Only select an operation if its corresponding example files and prerequisites are present.
+To display the selected operations within a single settings group:
 
-## Optional integration examples
+```php
+theme_setup_form($form, $form_state, array(
+  'import_terms',
+  'import_content',
+  'import_menu_links',
+), array(
+  'grouped' => TRUE,
+));
+```
 
-**Views filters:** The example `views/filters.json` targets an existing View named `home_project`, a `block` display, and filter `field_portfolio_main_tid`. It is not a generic configuration for a stock installation. Adjust it to match your own View before using **Update Views filters**.
+To group all available operations, use:
 
-**Layouts:** Check that the `home` layout, `boxton` layout template, the `header` region, and `system:main-menu` block are available before applying the corresponding layout examples. Layout operations can change the site's existing block placement and configuration.
+```php
+theme_setup_form($form, $form_state, NULL, array(
+  'grouped' => TRUE,
+));
+```
 
-**Image styles:** Existing image styles can be selected in the settings form for flushing; no separate JSON file is required for that operation.
+Theme Setup can also be used alongside custom theme settings and custom submit handlers, allowing designers to maintain their existing settings interface.
 
-## Known limitations and precautions
+## Theme Setup Builder
 
-- This repository demonstrates a library integrated into a **theme**, not a standalone Backdrop module. Its setup actions are optional and should be reviewed before use.
-- Imports are not transactional and do not provide a general undo/rollback operation. Back up an existing site before running them.
-- Disabling the theme does not automatically remove content or layout changes made by setup actions.
-- A requested path alias already in use can cause content to be skipped.
-- Layout block matching by plugin identifier may not distinguish multiple instances of the same plugin.
-- Taxonomy term reference import, including `field_tags`, needs additional handling for terms that do not yet exist.
-- Custom Views and layout examples are installation-specific and should not be applied without checking their dependencies.
+[Theme Setup Builder](https://github.com/shabib-m/theme_setup_builder) is a separate companion module designed to make preparing configuration files easier.
 
+Instead of manually creating JSON files, theme designers can use the Builder's administration interface to prepare and export configuration from a development website.
+
+The two projects have complementary responsibilities:
+
+- **Theme Setup Builder:** Helps designers prepare and export configuration files during theme development.
+- **Theme Setup:** Imports and applies the prepared configuration from the theme settings page.
+
+Theme Setup Builder is optional. It is intended as a development tool and does not need to be installed on the websites using the finished theme.
+
+Together, these tools aim to reduce repetitive development tasks, shorten the learning curve, and make theme development in Backdrop CMS more accessible.
+
+## Supported Operations
+
+| Operation | Description |
+| --- | --- |
+| Enable required modules | Enable available modules declared by the theme |
+| Import field configurations | Import field definitions and instances through CMI |
+| Import taxonomy terms | Create taxonomy terms, including hierarchical terms |
+| Import sample content | Create sample nodes with supported field values and files |
+| Import menu links | Create menu links and nested menu structures |
+| Update Views filters | Resolve taxonomy terms and update existing Views filters |
+| Apply layout settings | Configure existing layouts |
+| Configure layout blocks | Add, remove, move, or configure layout blocks |
+| Flush image styles | Flush selected existing image styles |
+
+All operations are optional. Theme designers can select the features that match their theme's requirements.
+
+## Configuration Structure
+
+Theme Setup uses JSON files stored in the theme's `settings-content/` directory.
+
+```text
+MYTHEME/
+├── MYTHEME.info
+├── theme-settings.php
+├── config/
+├── includes/
+│   ├── theme-setup.inc
+│   └── theme-setup-form.inc
+└── settings-content/
+    ├── modules/
+    │   └── modules.json
+    ├── fields/
+    ├── taxonomy/
+    │   └── terms.json
+    ├── content/
+    │   └── content.json
+    ├── files/
+    ├── menu/
+    │   └── links.json
+    ├── views/
+    │   └── filters.json
+    └── layouts/
+        ├── settings.json
+        └── blocks.json
+```
+
+Only include the configuration files and directories required by your theme.
+
+### Configuration files
+
+| File or directory | Purpose |
+| --- | --- |
+| `modules/modules.json` | Declare required modules |
+| `fields/` | Field definitions and instances in CMI format |
+| `taxonomy/terms.json` | Taxonomy terms and their relationships |
+| `content/content.json` | Sample content and field values |
+| `files/` | Sample images and other referenced files |
+| `menu/links.json` | Menu links and parent-child relationships |
+| `views/filters.json` | Taxonomy-based
 ## Credits
 
 - Created for [Backdrop CMS](https://backdropcms.org/) by [shabib-m](https://github.com/shabib-m).
